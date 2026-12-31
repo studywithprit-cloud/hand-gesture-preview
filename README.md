@@ -1,38 +1,33 @@
-# Hand Gesture Preview
+# Hand Gesture Recognition
 
-Use a local webcam preview to see how hand landmarks are converted into gesture labels.
+[Read the classifier](gesture_classifier.py) · [Inspect the tests](test_gestures.py)
 
-**Python · MediaPipe · OpenCV**
+Can a few joint comparisons distinguish a pointing hand from scissors? This local Python prototype uses OpenCV for a webcam preview and MediaPipe to estimate 21 hand landmarks. The classifier compares each fingertip with a lower joint and checks thumb orientation against the palm.
 
-## How it works
+## Try it without a camera
 
-The detector extracts hand landmarks. The classifier applies geometric rules to the pose. Desktop actions are kept in a separate optional module.
+With Python 3.11, run `python -m unittest -v`. All four tests passed with synthetic landmarks and mocked desktop actions. No video is required.
 
-## Run locally
+| Extended fingers in the example | Result |
+| --- | --- |
+| None | Rock |
+| Index | Pointing |
+| Index and middle | Scissors |
+| All four non-thumb fingers | Open palm |
 
-Use Python 3.11 in an activated virtual environment for the pinned MediaPipe release. Start with preview mode only.
+The tests also cover ambiguous inputs and pointer safeguards. A rotated hand, occlusion or poor light can change the result. These tests provide no webcam accuracy estimate.
+
+## Optional live preview
+
+In a Python 3.11 virtual environment on Windows, run the following only with permission to use the camera.
 
 ```powershell
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-## What to check
+Press Q or Escape to exit. Leave desktop controls disabled. No original recording, personal photograph or screenshot is included.
 
-Hold one hand upright, change finger positions and watch the label. Select a different camera with `--camera 1`. Press Q or Escape to close the preview.
+## My contribution
 
-## Scope and limitations
-
-Camera access is required. Leave `--desktop-controls` off for a preview. With controls active, a pinch can click, Scissors can save a screenshot, Rock can lock Windows and an open palm can minimize a window.
-
-## Optional desktop integration
-
-Desktop input requires PyAutoGUI and Pillow. Review the actions in [desktop_controls.py](desktop_controls.py) before opting in. Preview mode does not need those dependencies.
-
-## Offline checks
-
-Run python -m unittest -v with Python 3.11. These tests use synthetic landmarks and mocked pointer calls. They never open a camera. The classifier rejects incomplete, nonfinite or ambiguous landmarks. In desktop mode pointing must persist for 250 ms before moving the pointer. Generated gesture screenshots are ignored by Git.
-
-## Verification
-
-Run python -m unittest with synthetic landmarks. Pointer clicks require a visible gap between index finger and thumb before pinching. Losing tracking disarms clicks. Preview mode remains the default.
+I set up and ran the webcam program on my Windows laptop, tested gestures and recorded a working demonstration. Packaging, test changes and clip preparation were AI-assisted. The original coding split remains unconfirmed. This public version uses synthetic examples.
